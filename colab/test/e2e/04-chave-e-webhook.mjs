@@ -70,7 +70,7 @@ if (await sendTest.count()) {
 }
 const panel = page
   .locator("section, div")
-  .filter({ has: page.locator('ul[aria-label="Webhook endpoints"]') })
+  .filter({ has: page.locator('ul[aria-label="Webhook endpoints"], ul[aria-label="Endpoints de webhook"]') })
   .last();
 await panel
   .screenshot({ path: `${process.env.TESTE_DIR || "/root/colabsign-test"}/out/04-webhook-endpoint.png` })

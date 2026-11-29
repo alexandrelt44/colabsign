@@ -38,7 +38,7 @@ await signInWithPassword(page);
 await page.goto(`${SITE}/settings`);
 await page.waitForLoadState("networkidle");
 await page.setInputFiles(
-  'input[aria-label="Logo image"]',
+  'input[aria-label="Logo image"], input[aria-label="Imagem do logo"]',
   `${OUT}/colabsign-logo.png`,
 );
 await page.waitForTimeout(4000);
