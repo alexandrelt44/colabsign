@@ -24,6 +24,11 @@ RUN node colab/tema/aplicar.mjs
 ARG COLAB_LANG=pt-BR
 RUN if [ "$COLAB_LANG" = "pt-BR" ]; then node colab/i18n/aplicar.mjs; \
     elif [ "$COLAB_LANG" != "en" ]; then echo "COLAB_LANG deve ser pt-BR ou en" >&2; exit 1; fi
+# Equipe do ColabOS (colab/equipe/aplicar.mjs, PRD-1111): rota de pessoas
+# para o ColabOS e nenhuma sessão para quem saiu da equipe. Depois da
+# tradução (as rotas falam com o ColabOS, não com a pessoa); o build para se
+# um gancho do upstream mudou.
+RUN node colab/equipe/aplicar.mjs
 # A VPS de teste tem 4 GB; o build do Next cabe com este teto.
 ENV NODE_OPTIONS=--max-old-space-size=2560
 RUN npm run build \
