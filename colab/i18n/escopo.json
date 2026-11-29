@@ -63,5 +63,8 @@
   "src/lib/prepare-shortcuts.ts",
   "src/lib/services/document-import.ts",
   "src/lib/draft-pdf-cache.ts",
-  "src/app/api/envelopes/route.ts"
+  "src/app/api/envelopes/route.ts",
+  "colab/tema/casca.tsx",
+  "colab/tema/cabecalho.tsx",
+  "src/components/settings"
 ]

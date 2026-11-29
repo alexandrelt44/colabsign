@@ -39,6 +39,8 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund --ignore-scripts
       - run: node colab/i18n/aplicar.mjs --check --estrito --faltando
+      # Tema do ColabOS: ganchos do upstream, tokens, contraste AA, e-mails.
+      - run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test colab/tema/tema.test.mjs
 
   image:
     name: Build ColabSign image

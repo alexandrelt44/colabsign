@@ -1,0 +1,971 @@
+/*
+ * ColabSign: o design system do ColabOS sobre o SignuDoc.
+ *
+ * Importada pelo layout raiz logo depois do globals.css do upstream
+ * (colab/tema/ganchos.mjs). Fonte dos valores: docs/design-system/ do
+ * alexandrelt44/colabtools (tokens.css e componentes.md).
+ *
+ * Esta folha fica fora das camadas do Tailwind (@layer), então ganha das
+ * utilidades e das classes do globals.css sem depender de especificidade.
+ * Por isso cada regra é estreita: um papel, uma classe do upstream ou um
+ * atributo estável (data-slot, data-variant, aria-current).
+ *
+ * Em quatro partes:
+ *   1. Tokens --colab-* (cópia do design system; o teste confere).
+ *   2. Papéis do SignuDoc (--page, --paper, --fg, --accent…) na areia e no rosa.
+ *   3. Peças do SignuDoc: cartão, poço, selos, segmentado, campos, botões, avisos.
+ *   4. Casca do fork (.colab-*), usada por casca.tsx e cabecalho.tsx.
+ *
+ * Só o modo claro: o SignuDoc não tem modo escuro e o ColabOS ainda não tem
+ * modo escuro de conteúdo.
+ */
+
+/* ===================== 1. Tokens do ColabOS ===================== */
+
+:root {
+  --colab-rosa-50: #fdf2f8;
+  --colab-rosa-100: #fce7f3;
+  --colab-rosa-300: #f9a8d4;
+  --colab-rosa-500: #ec4899;
+  --colab-rosa-700: #be185d;
+  --colab-rosa-800: #9d174d;
+  --colab-rosa-900: #831843;
+
+  --colab-areia-50: #fbfaf6;
+  --colab-areia-100: #f5f2ea;
+  --colab-areia-200: #efeae0;
+  --colab-areia-300: #e2dcce;
+  --colab-areia-400: #d6cfc0;
+  --colab-areia-500: #bdb6aa;
+  --colab-areia-600: #9a9387;
+  --colab-areia-700: #5e5a52;
+  --colab-areia-800: #3a3631;
+  --colab-areia-900: #26231f;
+  --colab-areia-950: #1c1a17;
+  --colab-areia-cabeca: #fbf9f4;
+  --colab-areia-hover: #faf7f0;
+  --colab-areia-coluna: #ece7db;
+  --colab-areia-segmento: #e9e4d8;
+  --colab-areia-aba: #ddd6c8;
+  --colab-areia-campo: #cfc6b4;
+  --colab-areia-lateral-texto: #e7e2d8;
+  --colab-areia-apagado: #8a8478;
+
+  --colab-katia-600: #6d28d9;
+
+  --colab-perigo: #b91c1c;
+  --colab-perigo-forte: #991b1b;
+  --colab-perigo-fundo: #fee2e2;
+  --colab-sucesso: #166534;
+  --colab-sucesso-texto: #047857;
+  --colab-sucesso-fundo: #dcfce7;
+  --colab-sucesso-fundo-suave: #ecfdf5;
+  --colab-aviso: #92400e;
+  --colab-aviso-forte: #78350f;
+  --colab-aviso-fundo: #fef3c7;
+  --colab-aviso-fundo-suave: #fff8e6;
+  --colab-aviso-borda: #f3d38b;
+  --colab-info-texto: #1d4ed8;
+  --colab-info-fundo-suave: #eff6ff;
+  --colab-neutro-texto: #4b463d;
+  --colab-neutro-fundo: #f3f2ee;
+
+  --colab-fundo: var(--colab-areia-100);
+  --colab-superficie: #ffffff;
+  --colab-texto: var(--colab-areia-950);
+  --colab-texto-suave: var(--colab-areia-700);
+  --colab-borda: var(--colab-areia-300);
+  --colab-borda-forte: var(--colab-areia-400);
+  --colab-divisoria: var(--colab-areia-200);
+  --colab-marca: var(--colab-rosa-500);
+  --colab-acao: var(--colab-rosa-700);
+  --colab-acao-hover: var(--colab-rosa-800);
+  --colab-link: var(--colab-rosa-800);
+  --colab-link-hover: var(--colab-rosa-900);
+  --colab-foco: var(--colab-rosa-700);
+  --colab-campo-borda: var(--colab-areia-campo);
+
+  --colab-lateral: var(--colab-areia-950);
+  --colab-lateral-superficie: var(--colab-areia-900);
+  --colab-lateral-borda: var(--colab-areia-800);
+  --colab-lateral-texto: var(--colab-areia-100);
+  --colab-lateral-item: var(--colab-areia-lateral-texto);
+  --colab-lateral-rotulo: var(--colab-areia-500);
+  --colab-lateral-ativo-fundo: var(--colab-areia-100);
+  --colab-lateral-ativo-texto: var(--colab-areia-950);
+  --colab-lateral-foco: var(--colab-rosa-300);
+  --colab-veu-gaveta: rgb(28 26 23 / 45%);
+  --colab-veu-menu: rgb(28 26 23 / 60%);
+
+  --colab-fonte-titulo:
+    var(--font-titulo), Outfit, Inter, system-ui, sans-serif;
+  --colab-fonte-texto:
+    var(--font-ui), Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
+  --colab-tipo-mini: 11px;
+  --colab-tipo-legenda: 12px;
+  --colab-tipo-pequeno: 13px;
+  --colab-tipo-corpo: 14px;
+  --colab-tipo-bloco: 17px;
+  --colab-tipo-marca: 19px;
+  --colab-tipo-titulo-celular: 28px;
+  --colab-tipo-titulo: 34px;
+
+  --colab-controle: 44px;
+  --colab-controle-compacto: 40px;
+
+  --colab-raio-sm: 8px;
+  --colab-raio-sm2: 9px;
+  --colab-raio-md: 10px;
+  --colab-raio-lg: 12px;
+  --colab-raio-lg2: 14px;
+  --colab-raio-xl: 16px;
+
+  --colab-sombra-sm: 0 1px 2px rgb(28 26 23 / 8%);
+  --colab-sombra-md: 0 10px 28px rgb(28 26 23 / 14%);
+  --colab-sombra-lg: 0 12px 32px rgb(28 26 23 / 25%);
+  --colab-sombra-xl: 0 24px 64px rgb(28 26 23 / 30%);
+  --colab-sombra-lateral-menu: 0 12px 32px rgb(0 0 0 / 35%);
+
+  --colab-lateral-largura: 232px;
+  --colab-topo-celular: 56px;
+  --colab-gaveta-menu-largura: min(300px, 86vw);
+}
+
+/* ===================== 2. Papéis do SignuDoc ===================== */
+
+/*
+ * :root:root ganha também da regra que o SignuDoc acrescenta com a cor da
+ * marca de Settings › Organization (brand-color.ts): o rosa do ColabOS e os
+ * tons dele ficam fixos, com o hover e o texto do design system.
+ */
+:root:root {
+  --page: var(--colab-areia-100);
+  --bg: var(--colab-areia-100);
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --fg: var(--colab-areia-950);
+  --secondary: var(--colab-areia-700);
+  /* Entre o secundário e o apagado do ColabOS (#8A8478 não passa AA). */
+  --tertiary: #68635a;
+  --placeholder: var(--colab-areia-apagado);
+
+  --accent: var(--colab-rosa-700);
+  --accent-rgb: 190 24 93;
+  --accent-hover: var(--colab-rosa-800);
+  --accent-soft: var(--colab-rosa-50);
+  --accent-soft-hover: var(--colab-rosa-100);
+  --accent-softer: var(--colab-rosa-50);
+  --accent-ink: var(--colab-rosa-800);
+
+  --danger: var(--colab-perigo);
+  --danger-hover: var(--colab-perigo-forte);
+  --danger-soft: var(--colab-perigo-fundo);
+  --success: var(--colab-sucesso-texto);
+  --success-soft: var(--colab-sucesso-fundo-suave);
+  --warning: var(--colab-aviso-forte);
+  --warning-soft: var(--colab-aviso-fundo);
+
+  --surface: var(--colab-areia-100);
+  --surface-strong: var(--colab-areia-segmento);
+  --shell-surface: #ffffff;
+  --border: var(--colab-areia-300);
+  --border-strong: var(--colab-areia-campo);
+  --border-hover: var(--colab-areia-500);
+  --hover: rgb(28 26 23 / 5%);
+  --shell-wash: var(--colab-areia-100);
+  --canvas-wash: var(--colab-areia-coluna);
+  --shadow-soft: var(--colab-sombra-md);
+  --shadow-card: var(--colab-sombra-sm);
+  --shadow-lift: 0 10px 28px rgb(28 26 23 / 10%);
+
+  /* Cores dos signatários no documento: sem roxo (é da KATIA) e sem rosa (é da ação). */
+  --signer-1: #1d4ed8;
+  --signer-1-tint: rgb(29 78 216 / 12%);
+  --signer-2: #0e7490;
+  --signer-2-tint: rgb(14 116 144 / 12%);
+  --signer-3: #b45309;
+  --signer-3-tint: rgb(217 119 6 / 14%);
+  --signer-4: #047857;
+  --signer-4-tint: rgb(5 150 105 / 12%);
+
+  --radius: 0.75rem;
+}
+
+html,
+body {
+  background: var(--colab-fundo);
+  color: var(--colab-texto);
+}
+
+body {
+  font-family: var(--colab-fonte-texto);
+  font-size: var(--colab-tipo-corpo);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+/* Outfit só nos títulos; os pesos do SignuDoc (800) descem para os do ColabOS. */
+h1,
+h2 {
+  font-family: var(--colab-fonte-titulo);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h3 {
+  font-family: var(--colab-fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.font-extrabold {
+  font-weight: 700;
+}
+
+body .font-bold {
+  font-weight: 600;
+}
+
+::selection {
+  background: rgb(190 24 93 / 18%);
+}
+
+/* Foco: contorno de 2 px, afastado 2 px, rosa no claro. Nunca só cor. */
+:focus-visible {
+  outline: 2px solid var(--colab-foco);
+  outline-offset: 2px;
+}
+
+/* ===================== 3. Peças do SignuDoc ===================== */
+
+/* Cartão: branco, borda de areia, raio 14, sem sombra parada. */
+.panel {
+  border: 1px solid var(--colab-borda);
+  border-radius: var(--colab-raio-lg2);
+  background: var(--colab-superficie);
+}
+
+/* Poço dentro do cartão: o bloco creme da gaveta do ColabOS. */
+.well {
+  border-radius: var(--colab-raio-lg);
+  background: var(--colab-areia-100);
+}
+
+.panel-raised {
+  border: 1px solid var(--colab-borda);
+  border-radius: var(--colab-raio-xl);
+  box-shadow: var(--colab-sombra-md);
+}
+
+.section-eyebrow {
+  font-size: var(--colab-tipo-pequeno);
+  font-weight: 600;
+  color: var(--colab-texto-suave);
+}
+
+/* Selos: 24 px, 12 px 600, os tons do ColabOS. */
+.pill {
+  min-height: 24px;
+  padding: 0 9px;
+  font-size: var(--colab-tipo-legenda);
+  font-weight: 600;
+}
+
+.pill-accent {
+  background: var(--colab-rosa-50);
+  color: var(--colab-rosa-800);
+}
+
+.pill-success {
+  background: var(--colab-sucesso-fundo-suave);
+  color: var(--colab-sucesso-texto);
+}
+
+.pill-danger {
+  background: var(--colab-perigo-fundo);
+  color: var(--colab-perigo);
+}
+
+.pill-warning {
+  background: var(--colab-aviso-fundo);
+  color: var(--colab-aviso-forte);
+}
+
+.pill-neutral {
+  background: var(--colab-neutro-fundo);
+  color: var(--colab-neutro-texto);
+}
+
+/* Controle segmentado: trilho de areia, botões de 40 px, o ligado em branco. */
+.segmented {
+  gap: 0;
+  border-radius: var(--colab-raio-lg);
+  background: var(--colab-areia-segmento);
+  padding: 4px;
+}
+
+.segmented-item {
+  min-height: var(--colab-controle-compacto);
+  border-radius: var(--colab-raio-sm2);
+  padding: 0 16px;
+  font-size: var(--colab-tipo-corpo);
+  font-weight: 500;
+  color: var(--colab-texto-suave);
+}
+
+.segmented-item:hover {
+  color: var(--colab-texto);
+}
+
+.segmented-item[aria-pressed="true"],
+.segmented-item[aria-selected="true"],
+.segmented-item[data-active="true"] {
+  background: #ffffff;
+  color: var(--colab-texto);
+  font-weight: 600;
+  box-shadow: var(--colab-sombra-sm);
+}
+
+/* Campos: 44 px, borda 1 px #CFC6B4, raio 8. */
+.field-input,
+input[data-slot="input"],
+textarea[data-slot="textarea"] {
+  min-height: var(--colab-controle);
+  border: 1px solid var(--colab-campo-borda);
+  border-radius: var(--colab-raio-sm);
+  background-color: #ffffff;
+  font-size: var(--colab-tipo-corpo);
+  color: var(--colab-texto);
+}
+
+.field-input:hover,
+input[data-slot="input"]:hover,
+textarea[data-slot="textarea"]:hover {
+  border-color: var(--colab-areia-500);
+}
+
+.field-input:focus-visible,
+input[data-slot="input"]:focus-visible,
+textarea[data-slot="textarea"]:focus-visible {
+  border-color: var(--colab-foco);
+  outline: 2px solid var(--colab-foco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.field-input[aria-invalid="true"],
+input[data-slot="input"][aria-invalid="true"] {
+  border-color: var(--colab-perigo);
+  box-shadow: none;
+}
+
+.field-input:disabled {
+  background-color: var(--colab-areia-100);
+  color: var(--colab-texto-suave);
+}
+
+/* Busca: campo de 44 px com a lupa dentro (a caixa é o <label> do upstream). */
+label:has(> input[type="search"]) {
+  min-height: var(--colab-controle);
+  border: 1px solid var(--colab-campo-borda);
+  border-radius: var(--colab-raio-sm);
+  background: #ffffff;
+  color: var(--colab-texto-suave);
+}
+
+label:has(> input[type="search"]):focus-within {
+  border-color: var(--colab-foco);
+  outline: 2px solid var(--colab-foco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Cartão do componente Card: igual ao .panel. */
+[data-slot="card"] {
+  border: 1px solid var(--colab-borda);
+  border-radius: var(--colab-raio-lg2);
+  background: var(--colab-superficie);
+  box-shadow: none;
+}
+
+/* Botão pequeno do SignuDoc (mover, remover, copiar): secundário neutro de 40 px. */
+.btn-quiet {
+  min-height: var(--colab-controle-compacto);
+  border: 1px solid var(--colab-borda-forte);
+  border-radius: var(--colab-raio-sm2);
+  background: #ffffff;
+  padding: 0 14px;
+  font-size: var(--colab-tipo-pequeno);
+  font-weight: 500;
+  color: var(--colab-texto);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  border-color: var(--colab-areia-campo);
+  background: var(--colab-areia-100);
+  color: var(--colab-texto);
+}
+
+.btn-quiet-danger:hover:not(:disabled) {
+  border-color: var(--colab-perigo);
+  background: var(--colab-perigo-fundo);
+  color: var(--colab-perigo);
+}
+
+/*
+ * Botões do componente Button (src/components/ui/button.tsx): data-slot,
+ * data-variant e data-size são atributos estáveis do upstream.
+ */
+[data-slot="button"] {
+  border-radius: var(--colab-raio-md);
+  font-weight: 600;
+}
+
+[data-slot="button"]:focus-visible {
+  outline: 2px solid var(--colab-foco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-slot="button"][data-size="sm"],
+[data-slot="button"][data-size="icon-sm"] {
+  border-radius: var(--colab-raio-sm2);
+}
+
+[data-slot="button"][data-size="xs"],
+[data-slot="button"][data-size="icon-xs"] {
+  border-radius: var(--colab-raio-sm);
+}
+
+/* Primário: rosa-700, hover rosa-800. Um por tela. */
+[data-slot="button"][data-variant="default"] {
+  background-color: var(--colab-acao);
+}
+
+[data-slot="button"][data-variant="default"]:hover {
+  background-color: var(--colab-acao-hover);
+}
+
+/* Secundário neutro: contorno #D6CFC0, texto escuro 500. */
+[data-slot="button"][data-variant="outline"] {
+  border-color: var(--colab-borda-forte);
+  background-color: #ffffff;
+  color: var(--colab-texto);
+  font-weight: 500;
+}
+
+[data-slot="button"][data-variant="outline"]:hover {
+  border-color: var(--colab-areia-campo);
+  background-color: var(--colab-areia-100);
+}
+
+/* Secundário rosa: texto #9D174D, fundo rosa-50 (no upstream o hover era roxo). */
+[data-slot="button"][data-variant="secondary"] {
+  background-color: var(--colab-rosa-50);
+  color: var(--colab-rosa-800);
+}
+
+[data-slot="button"][data-variant="secondary"]:hover {
+  background-color: var(--colab-rosa-100);
+  color: var(--colab-rosa-900);
+}
+
+[data-slot="button"][data-variant="ghost"] {
+  color: var(--colab-texto-suave);
+  font-weight: 500;
+}
+
+[data-slot="button"][data-variant="ghost"]:hover {
+  background-color: var(--colab-areia-coluna);
+  color: var(--colab-texto);
+}
+
+[data-slot="button"][data-variant="link"] {
+  color: var(--colab-link);
+}
+
+[data-slot="button"][data-variant="destructive"] {
+  background-color: var(--colab-perigo);
+}
+
+[data-slot="button"][data-variant="destructive"]:hover {
+  background-color: var(--colab-perigo-forte);
+}
+
+/* Avisos: caixa de raio 12; o de atenção com a borda âmbar do ColabOS. */
+.notice {
+  border-radius: var(--colab-raio-lg);
+  padding: 12px 14px;
+  font-weight: 500;
+}
+
+.notice-warning {
+  border: 1px solid var(--colab-aviso-borda);
+  background: var(--colab-aviso-fundo-suave);
+  color: var(--colab-aviso-forte);
+}
+
+.notice-danger {
+  background: var(--colab-perigo-fundo);
+  color: var(--colab-perigo);
+}
+
+.notice-success {
+  background: var(--colab-sucesso-fundo-suave);
+  color: var(--colab-sucesso-texto);
+}
+
+.notice-accent {
+  background: var(--colab-rosa-50);
+  color: var(--colab-rosa-800);
+}
+
+/* A mesa do documento no editor e na assinatura. */
+[data-paper-grid] {
+  background-color: var(--colab-areia-coluna);
+  background-image: radial-gradient(rgb(28 26 23 / 8%) 1px, transparent 1px);
+}
+
+/* Menus e diálogos do Radix: raio 12 e 16, borda de areia, sombra quente. */
+[data-slot="dropdown-menu-content"],
+[data-slot="popover-content"],
+[data-slot="select-content"] {
+  border: 1px solid var(--colab-borda);
+  border-radius: var(--colab-raio-lg);
+  box-shadow: var(--colab-sombra-md);
+}
+
+[data-slot="dropdown-menu-item"] {
+  border-radius: var(--colab-raio-sm);
+}
+
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  border-radius: var(--colab-raio-xl);
+  box-shadow: var(--colab-sombra-xl);
+}
+
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"],
+[data-slot="sheet-overlay"] {
+  background: var(--colab-veu-gaveta);
+}
+
+/*
+ * Cores fixas do SignuDoc (poucas: 21 arquivos). As que destoam da areia
+ * ou trazem o roxo do upstream vão para os tons do ColabOS.
+ */
+.bg-\[\#eeeff4\],
+.bg-\[\#f0f0f6\] {
+  background-color: var(--colab-neutro-fundo);
+}
+
+.bg-\[\#e3e4ec\],
+.bg-\[\#cfd0dc\] {
+  background-color: var(--colab-areia-segmento);
+}
+
+.hover\:bg-\[\#ddd8fb\]:hover,
+.bg-\[\#ddd8fb\] {
+  background-color: var(--colab-rosa-100);
+}
+
+.bg-\[\#ffd9c2\] {
+  background-color: var(--colab-areia-coluna);
+}
+
+.text-\[\#7a3412\] {
+  color: var(--colab-texto);
+}
+
+.bg-\[rgba\(243\,244\,248\,0\.88\)\],
+.bg-\[rgba\(243\,244\,248\,0\.86\)\] {
+  background-color: rgb(245 242 234 / 88%);
+}
+
+/* ===================== 4. Casca do fork ===================== */
+
+.colab-casca {
+  display: flex;
+  min-height: 100vh;
+  background: var(--colab-fundo);
+}
+
+/* Lateral: 232 px, escura, rola por dentro. */
+.colab-lateral {
+  position: sticky;
+  top: 0;
+  display: none;
+  height: 100vh;
+  flex: 0 0 var(--colab-lateral-largura);
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  background: var(--colab-lateral);
+  padding: 20px 14px;
+  color: var(--colab-lateral-texto);
+}
+
+@media (min-width: 768px) {
+  .colab-lateral {
+    display: flex;
+  }
+}
+
+.colab-lateral :focus-visible,
+.colab-topo-celular :focus-visible,
+.colab-menu-celular :focus-visible {
+  outline-color: var(--colab-lateral-foco);
+}
+
+.colab-marca {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--colab-raio-md);
+  padding: 0 8px;
+  color: var(--colab-lateral-texto);
+}
+
+.colab-marca-icone {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  border-radius: var(--colab-raio-sm);
+  background: var(--colab-marca);
+  padding: 6px;
+}
+
+.colab-marca-icone > span {
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.colab-marca-icone > span:nth-child(2),
+.colab-marca-icone > span:nth-child(3) {
+  opacity: 0.6;
+}
+
+.colab-marca-nome {
+  overflow: hidden;
+  font-family: var(--colab-fonte-titulo);
+  font-size: var(--colab-tipo-marca);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colab-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.colab-nav-item {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--colab-raio-md);
+  padding: 0 12px;
+  font-size: var(--colab-tipo-corpo);
+  font-weight: 500;
+  color: var(--colab-lateral-item);
+  transition: background-color 120ms ease;
+}
+
+.colab-nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.colab-nav-item:hover {
+  background: var(--colab-lateral-superficie);
+  color: var(--colab-lateral-texto);
+}
+
+/* O item atual: o chip creme na coluna escura. */
+.colab-nav-item[aria-current="page"] {
+  background: var(--colab-lateral-ativo-fundo);
+  color: var(--colab-lateral-ativo-texto);
+  font-weight: 600;
+}
+
+/* Conta, encostada embaixo. */
+.colab-conta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  border: 1px solid var(--colab-lateral-borda);
+  border-radius: var(--colab-raio-lg);
+  background: var(--colab-lateral-superficie);
+  padding: 12px;
+}
+
+.colab-conta-rotulo {
+  font-size: var(--colab-tipo-mini);
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--colab-lateral-rotulo);
+}
+
+.colab-conta-pessoa {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--colab-raio-sm);
+}
+
+.colab-avatar {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--colab-katia-600);
+  font-size: var(--colab-tipo-legenda);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.colab-conta-nome,
+.colab-conta-email {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colab-conta-nome {
+  font-weight: 600;
+  color: var(--colab-lateral-texto);
+}
+
+.colab-conta-email {
+  font-size: var(--colab-tipo-legenda);
+  color: var(--colab-lateral-rotulo);
+}
+
+.colab-conta-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.colab-conta-botao {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--colab-lateral-borda);
+  border-radius: var(--colab-raio-md);
+  background: transparent;
+  font-size: var(--colab-tipo-corpo);
+  font-weight: 500;
+  color: var(--colab-lateral-texto);
+}
+
+.colab-conta-botao svg {
+  width: 16px;
+  height: 16px;
+}
+
+.colab-conta-botao:hover:not(:disabled) {
+  background: var(--colab-lateral-borda);
+}
+
+.colab-conta-botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Área de conteúdo: padding 28 × 32 (celular 20 × 16 × 16). */
+.colab-principal {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.colab-conteudo {
+  width: 100%;
+  max-width: 1240px;
+  padding: 20px 16px 48px;
+}
+
+@media (min-width: 768px) {
+  .colab-conteudo {
+    padding: 28px 32px 56px;
+  }
+}
+
+/* As páginas do SignuDoc centralizam com .page-width; dentro da casca, a casca manda. */
+.colab-conteudo .page-width {
+  width: 100%;
+}
+
+.colab-aviso-email {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--colab-aviso-borda);
+  border-radius: var(--colab-raio-lg);
+  background: var(--colab-aviso-fundo-suave);
+  padding: 12px 14px;
+  color: var(--colab-aviso-forte);
+}
+
+@media (min-width: 640px) {
+  .colab-aviso-email {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.colab-aviso-email a {
+  flex-shrink: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Celular: barra escura de 56 px e o menu em gaveta à esquerda. */
+.colab-topo-celular {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  height: var(--colab-topo-celular);
+  align-items: center;
+  gap: 4px;
+  background: var(--colab-lateral);
+  padding: 6px 16px 6px 8px;
+}
+
+@media (min-width: 768px) {
+  .colab-topo-celular {
+    display: none;
+  }
+}
+
+.colab-icone-botao {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--colab-raio-md);
+  background: transparent;
+  color: var(--colab-lateral-texto);
+}
+
+.colab-icone-botao:hover {
+  background: var(--colab-lateral-superficie);
+}
+
+.colab-icone-botao svg {
+  width: 20px;
+  height: 20px;
+}
+
+.colab-menu-celular {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.colab-menu-celular-veu {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--colab-veu-menu);
+}
+
+.colab-menu-celular .colab-lateral {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: var(--colab-gaveta-menu-largura);
+  height: 100%;
+}
+
+.colab-menu-celular-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Topo da página: rótulo em caixa alta, título em Outfit 34 (28 no celular). */
+.colab-cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .colab-cabecalho {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}
+
+.colab-cabecalho-rotulo {
+  margin-bottom: 4px;
+  font-size: var(--colab-tipo-pequeno);
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--colab-texto-suave);
+}
+
+.colab-cabecalho-titulo {
+  font-family: var(--colab-fonte-titulo);
+  font-size: var(--colab-tipo-titulo-celular);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--colab-texto);
+}
+
+@media (min-width: 768px) {
+  .colab-cabecalho-titulo {
+    font-size: var(--colab-tipo-titulo);
+  }
+}
+
+.colab-cabecalho-subtitulo {
+  max-width: 42rem;
+  margin-top: 6px;
+  color: var(--colab-texto-suave);
+}
+
+.colab-cabecalho-acoes {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
