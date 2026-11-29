@@ -9,7 +9,7 @@
 
 import type { ReactNode } from "react";
 
-import { useBranding } from "@/components/layout/branding-provider";
+import { PRODUTO } from "./produto";
 
 type PageHeaderProps = {
   action?: ReactNode;
@@ -18,12 +18,10 @@ type PageHeaderProps = {
 };
 
 export function PageHeader({ action, description, title }: PageHeaderProps) {
-  const { productName } = useBranding();
-
   return (
     <div className="colab-cabecalho" data-animate="enter">
       <div className="min-w-0">
-        <p className="colab-cabecalho-rotulo">{productName}</p>
+        <p className="colab-cabecalho-rotulo">{PRODUTO}</p>
         <h1 className="colab-cabecalho-titulo">{title}</h1>
         {description ? (
           <p className="colab-cabecalho-subtitulo">{description}</p>

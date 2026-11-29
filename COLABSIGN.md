@@ -170,8 +170,9 @@ cores, a fonte, a lateral e o ícone da aba vêm do tema do ColabOS (seção
 "Design system do ColabOS"), que fixa o rosa: a "Cor da marca" das
 configurações deixa de mudar o painel e as páginas públicas. O logo aparece
 nas páginas públicas (login, assinatura) e no alto dos e-mails; a lateral do
-painel desenha a marca do ColabOS com o nome da organização, porque o logo
-tem texto escuro e a lateral é escura.
+painel desenha a marca do ColabOS com o nome "ColabSign" (como "ColabOS" e
+"ColabERP" nas deles) e mostra o nome da organização numa caixa "Empresa"
+logo abaixo, porque o logo tem texto escuro e a lateral é escura.
 
 Valores em produção:
 
@@ -323,15 +324,15 @@ upstream mudar:
 
 Os arquivos do fork:
 
-| Arquivo                    | O que é                                                                                                                                                                                                                                                                                                                                                             |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `colab/tema/colabos.css`   | A folha, fora das camadas do Tailwind (ganha das utilidades sem disputa de especificidade). Quatro partes: tokens `--colab-*`; papéis do SignuDoc (`--page`, `--paper`, `--fg`, `--secondary`, `--accent`…) na areia e no rosa; peças do SignuDoc; casca do fork                                                                                                    |
-| `colab/tema/fontes.ts`     | Inter (`--font-ui`, o nome que o `globals.css` já lê) e Outfit (`--font-titulo`) por `next/font/local`; arquivos e licenças OFL em `colab/tema/fontes/`                                                                                                                                                                                                             |
-| `colab/tema/casca.tsx`     | Lateral de 232 px: marca do ColabOS com o nome da organização, Documentos, Modelos, Novo documento e Configurações com ícones Lucide de 18 px, conta no rodapé ("Conectado como", avatar, nome, e-mail, "Sair"). Até 768 px: barra escura de 56 px e o menu em gaveta à esquerda (`min(300px, 86vw)`, véu 60%, Esc fecha). Mantém o aviso de e-mail não configurado |
-| `colab/tema/cabecalho.tsx` | O topo de página do ColabOS no lugar do cartão branco do SignuDoc (Documentos, Modelos, Novo documento, Configurações)                                                                                                                                                                                                                                              |
-| `colab/tema/email.ts`      | Moldura dos e-mails: fundo creme, cartão branco com borda de areia, Inter, links em `#9D174D`, rodapé em 13 px, e o link de ação (o primeiro parágrafo que é só um link) vira o botão rosa. Não muda texto nem links; o texto simples não passa por aqui                                                                                                            |
-| `colab/tema/aplicar.mjs`   | Aplica os ganchos (`--check` só confere)                                                                                                                                                                                                                                                                                                                            |
-| `colab/tema/tema.test.mjs` | Tokens iguais aos do design system, contraste AA dos pares usados, nenhum roxo fora da KATIA, ganchos casando e a moldura do e-mail. Roda no CI                                                                                                                                                                                                                     |
+| Arquivo                    | O que é                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `colab/tema/colabos.css`   | A folha, fora das camadas do Tailwind (ganha das utilidades sem disputa de especificidade). Quatro partes: tokens `--colab-*`; papéis do SignuDoc (`--page`, `--paper`, `--fg`, `--secondary`, `--accent`…) na areia e no rosa; peças do SignuDoc; casca do fork                                                                                                                                     |
+| `colab/tema/fontes.ts`     | Inter (`--font-ui`, o nome que o `globals.css` já lê) e Outfit (`--font-titulo`) por `next/font/local`; arquivos e licenças OFL em `colab/tema/fontes/`                                                                                                                                                                                                                                              |
+| `colab/tema/casca.tsx`     | Lateral de 232 px: marca do ColabOS com "ColabSign", caixa "Empresa" com o nome da organização, Documentos, Modelos, Novo documento e Configurações com ícones Lucide de 18 px, conta no rodapé ("Conectado como", avatar, nome, e-mail, "Sair"). Até 768 px: barra escura de 56 px e o menu em gaveta à esquerda (`min(300px, 86vw)`, véu 60%, Esc fecha). Mantém o aviso de e-mail não configurado |
+| `colab/tema/cabecalho.tsx` | O topo de página do ColabOS no lugar do cartão branco do SignuDoc (Documentos, Modelos, Novo documento, Configurações)                                                                                                                                                                                                                                                                               |
+| `colab/tema/email.ts`      | Moldura dos e-mails: fundo creme, cartão branco com borda de areia, Inter, links em `#9D174D`, rodapé em 13 px, e o link de ação (o primeiro parágrafo que é só um link) vira o botão rosa. Não muda texto nem links; o texto simples não passa por aqui                                                                                                                                             |
+| `colab/tema/aplicar.mjs`   | Aplica os ganchos (`--check` só confere)                                                                                                                                                                                                                                                                                                                                                             |
+| `colab/tema/tema.test.mjs` | Tokens iguais aos do design system, contraste AA dos pares usados, nenhum roxo fora da KATIA, ganchos casando e a moldura do e-mail. Roda no CI                                                                                                                                                                                                                                                      |
 
 Decisões:
 
@@ -358,7 +359,9 @@ Decisões:
 - **Lista de documentos** continua em cartões com a miniatura do PDF (é o
   que o SignuDoc tem de melhor para achar um documento), agora nos tokens.
   O detalhe do envelope continua página, não gaveta.
-- **Sem seletor de empresa** na lateral: o SignuDoc tem uma organização só.
+- **Empresa sem lista** na lateral: a caixa do seletor de empresa do ColabOS
+  mostra o nome da organização, sem abrir (o SignuDoc tem uma só). A marca e
+  o rótulo acima do título dizem "ColabSign" (`colab/tema/produto.ts`).
 
 ### O que ficou de fora
 

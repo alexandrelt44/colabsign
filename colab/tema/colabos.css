@@ -668,6 +668,31 @@ label:has(> input[type="search"]):focus-within {
   white-space: nowrap;
 }
 
+/* A organização: a caixa do seletor de empresa do ColabOS, sem lista. */
+.colab-empresa {
+  display: flex;
+  min-height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid var(--colab-lateral-borda);
+  border-radius: var(--colab-raio-md);
+  background: var(--colab-lateral-superficie);
+  padding: 6px 12px;
+}
+
+.colab-empresa-rotulo {
+  font-size: var(--colab-tipo-mini);
+  color: var(--colab-lateral-rotulo);
+}
+
+.colab-empresa-nome {
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--colab-lateral-texto);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .colab-nav {
   display: flex;
   flex-direction: column;

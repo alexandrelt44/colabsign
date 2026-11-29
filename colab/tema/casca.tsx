@@ -38,6 +38,8 @@ import {
 import { authClient } from "@/lib/auth/client";
 import { getInitials } from "@/lib/initials";
 
+import { PRODUTO } from "./produto";
+
 type AppShellProps = {
   children: ReactNode;
   /** Shown to the administrator until email can reach signers. */
@@ -151,18 +153,32 @@ export function AppShell({
 
 /** A marca do ColabOS (quadrado rosa com a grade 2×2) e o nome do produto. */
 function ShellBrand() {
-  const { productName } = useBranding();
-
   return (
-    <Link aria-label={productName} className="colab-marca" href="/dashboard">
+    <Link aria-label={PRODUTO} className="colab-marca" href="/dashboard">
       <span aria-hidden="true" className="colab-marca-icone">
         <span />
         <span />
         <span />
         <span />
       </span>
-      <span className="colab-marca-nome">{productName}</span>
+      <span className="colab-marca-nome">{PRODUTO}</span>
     </Link>
+  );
+}
+
+/** A organização, no lugar do seletor de empresa do ColabOS (o SignuDoc tem uma só). */
+function ShellOrganization() {
+  const { organizationName } = useBranding();
+
+  if (!organizationName) {
+    return null;
+  }
+
+  return (
+    <div className="colab-empresa">
+      <span className="colab-empresa-rotulo">Organization</span>
+      <span className="colab-empresa-nome">{organizationName}</span>
+    </div>
   );
 }
 
@@ -196,6 +212,8 @@ function ShellSidebar({
           </button>
         ) : null}
       </div>
+
+      <ShellOrganization />
 
       <nav aria-label="Workspace" className="colab-nav">
         {primaryNavItems.map((item) => (
