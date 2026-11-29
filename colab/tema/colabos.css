@@ -97,12 +97,6 @@
   --colab-veu-gaveta: rgb(28 26 23 / 45%);
   --colab-veu-menu: rgb(28 26 23 / 60%);
 
-  --colab-fonte-titulo:
-    var(--font-titulo), Outfit, Inter, system-ui, sans-serif;
-  --colab-fonte-texto:
-    var(--font-ui), Inter, system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif;
-
   --colab-tipo-mini: 11px;
   --colab-tipo-legenda: 12px;
   --colab-tipo-pequeno: 13px;
@@ -199,7 +193,19 @@ body {
   color: var(--colab-texto);
 }
 
+/*
+ * As famílias ficam no body, e não no :root: --font-ui e --font-titulo são
+ * definidas pelas classes do next/font no <body>, e uma variável que usa
+ * var() é resolvida onde é declarada. No :root elas ainda não existem e a
+ * fonte caía na do sistema.
+ */
 body {
+  --colab-fonte-titulo:
+    var(--font-titulo), Outfit, Inter, system-ui, sans-serif;
+  --colab-fonte-texto:
+    var(--font-ui), Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
   font-family: var(--colab-fonte-texto);
   font-size: var(--colab-tipo-corpo);
   line-height: 1.4;
