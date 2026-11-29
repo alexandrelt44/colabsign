@@ -124,6 +124,23 @@ const PARES = [
   ["signatário 4", "var(--signer-4)", "#ffffff"],
 ];
 
+test("as famílias de fonte são declaradas no body", () => {
+  // --font-ui/--font-titulo vêm das classes do next/font no <body>; no
+  // :root o var() ficaria inválido e a fonte cairia na do sistema.
+  assert.ok(!tokensFolha.has("--colab-fonte-texto"));
+  assert.ok(!tokensFolha.has("--colab-fonte-titulo"));
+  const bloco = folha.match(/\nbody \{([^}]*--colab-fonte-texto[^}]*)\}/);
+  assert.ok(bloco, "bloco body com as famílias não achado");
+  const body = new Map(
+    [...bloco[1].matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [
+      m[1],
+      m[2].trim(),
+    ]),
+  );
+  assert.match(body.get("--colab-fonte-texto") ?? "", /^var\(--font-ui\)/);
+  assert.match(body.get("--colab-fonte-titulo") ?? "", /^var\(--font-titulo\)/);
+});
+
 test("contraste AA nos pares usados", () => {
   for (const [nome, frente, fundo] of PARES) {
     const razao = contraste(cor(frente), cor(fundo));
