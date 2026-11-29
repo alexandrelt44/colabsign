@@ -25,6 +25,7 @@ conflito.
 | `colab/brand/colabsign-logo.png`           | Logo (marca do ColabOS + "ColabSign") para subir em Settings › Organization.                                          |
 | `colab/docs/webhook-payloads-exemplo.json` | Entregas reais de webhook do teste (para a T6).                                                                       |
 | `colab/test/*`                             | Teste na vps-wp-old: compose extra (Dex, receptor de webhooks, e-mail capturado) e roteiros do Playwright.            |
+| `colab/equipe/*`                           | Equipe do ColabOS: API de pessoas e trava de login de quem saiu (seção "Equipe do ColabOS").                                      |
 | `colab/i18n/*`                             | Tradução para português do Brasil, aplicada no build da imagem (seção "Português").                                   |
 | `colab/tema/*`                             | Design system do ColabOS (folha, fontes, casca, topo, e-mails), aplicado no build (seção "Design system do ColabOS"). |
 | `.github/workflows/colab-image.yml`        | Constrói a imagem no PR e publica em `ghcr.io/alexandrelt44/colabsign` na main.                                       |
@@ -408,6 +409,47 @@ rsync -a --exclude node_modules --exclude .git ./ /tmp/colabsign-tema/
 cd /tmp/colabsign-tema && npm ci
 node colab/tema/aplicar.mjs && node colab/i18n/aplicar.mjs && npm run dev
 ```
+
+## Equipe do ColabOS (PRD-1111)
+
+A Equipe do ColabOS põe e tira pessoas de todos os apps de uma vez, pelo ColabAuth. O SignuDoc não tem convite nem API de pessoas: as rotas de admin pedem sessão. Por isso o fork ganha uma API própria e uma trava de login. Tudo fica em `colab/equipe/` e é aplicado no build por `colab/equipe/aplicar.mjs` (passo do `colab/Dockerfile`, depois da tradução).
+
+**API** (`/api/colab/v1/people`): a chave de API precisa ser de um administrador. Use a chave "ColabOS (equipe)", com escopo `write`.
+
+| Rota | O que faz |
+|---|---|
+| `GET ?email=` | A conta com aquele e-mail: `active`, `role`, `signedInWithSso`. Se não houver, 404 |
+| `POST {email, name?, role?: admin\|user}` | Procura antes, sem diferenciar maiúsculas. Se a conta não existe, cria com o e-mail confirmado e sem senha (201): o 1º login pelo botão do ColabAuth cai nela, pela ligação de e-mail verificado do `sso.ts`. Quem saiu volta (200 `reactivated`). Quem já está fica como está (200 `noop`), com o papel que tem |
+| `DELETE /{id}` | Tira a pessoa da equipe. A conta e os envelopes ficam. As sessões acabam, as chaves de API são revogadas e o admin volta a conta comum (a regra do app recusa o último admin e passa os registros adiante). O evento `sessions_revoked` entra na auditoria com `reason: colabos_removed`. Quem saiu ou não existe dá 404; a própria chave tentando sair dá 409 |
+
+**Trava de login:**
+- Quem está em `colab_removed_people` não ganha sessão nova, seja pelo SSO, por senha ou por 2FA. A trava é um `databaseHooks.session.create.before` do Better Auth (`colab/equipe/session-gate.ts`).
+- É **o único trecho em arquivo do upstream:** 1 import e 2 linhas em `src/lib/auth/server.ts`, postos no build.
+- A sessão que já estava no cache do cookie pode durar até 5 min depois da saída.
+
+**Ganchos** (`colab/equipe/ganchos.mjs`):
+- **Trocas** em `src/lib/auth/server.ts`.
+- **Arquivos novos:**
+  - as duas rotas, que só reexportam `colab/equipe/rotas/`;
+  - a migration `db/migrations/20261129120000_colab_removed_people.sql`.
+- O build para se uma troca não casar ou se o upstream criar um arquivo num desses caminhos.
+
+**Teste que quebra se o upstream mudar:**
+- O job "ColabSign equipe" (`.github/workflows/colab-image.yml`, com Postgres) aplica na cópia do CI e roda `colab/equipe/equipe.dbtest.ts`.
+- O teste entra pelo `/sign-in/email` de verdade, tira a pessoa, confere que o login seguinte é recusado e que ela volta com o `POST`.
+- Também cobre as rotas com chave de admin e de membro.
+
+Para rodar fora do CI, numa cópia:
+
+```sh
+node colab/equipe/aplicar.mjs
+E2E_DATABASE_URL=postgres://…/signudoc_e2e node --test --test-concurrency=1 colab/equipe/equipe.dbtest.ts
+```
+
+**Desfazer:**
+- Pela API, `POST` com o e-mail de quem saiu.
+- Na mão, `delete from colab_removed_people where user_id = '…'`. As chaves revogadas não voltam.
+- Para tirar a função toda: imagem anterior. A tabela fica sem uso e não atrapalha.
 
 ## Atualizar do upstream
 
