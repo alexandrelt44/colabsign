@@ -43,7 +43,7 @@ await page.setInputFiles(
 );
 await page.waitForTimeout(4000);
 await page.fill('[name="brand-color"]', COLOR);
-await page.locator("button", { hasText: "Save organization settings" }).click();
+await page.locator("button", { hasText: /Save organization settings|Salvar configurações da organização/ }).click();
 await page.waitForTimeout(4000);
 const feedback = await page
   .locator('[role="status"], [role="alert"]')

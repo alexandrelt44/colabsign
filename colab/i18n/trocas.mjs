@@ -178,6 +178,20 @@ const COLAB_FILTRO_PT: Record<string, string> = {
   ],
   "src/app/layout.tsx": [['<html lang="en"', '<html lang="pt-BR"']],
 
+  // Selo da verificação em duas etapas: o rótulo é um tipo literal em
+  // src/lib/two-factor-view.ts, então a tradução é só na hora de mostrar (PRD-979).
+  "src/components/settings/two-factor-panel.tsx": [
+    [
+      "{view.statusLabel}",
+      '{({ On: "Ligada", Off: "Desligada", "Managed by identity provider": "Gerenciada pelo provedor de identidade" } as Record<string, string>)[view.statusLabel] ?? view.statusLabel}',
+    ],
+  ],
+  // Rótulo de estado da chave de API que o próprio arquivo compara (PRD-979).
+  "src/components/settings/api-keys-panel.tsx": [
+    ['label: "Stopped"', 'label: "Parada"'],
+    ['state.label === "Stopped"', 'state.label === "Parada"', 2],
+  ],
+
   "src/lib/services/pdf-finalize.ts": [
     [
       `if (event.actorType !== "signer") {

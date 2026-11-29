@@ -23,7 +23,7 @@ await page.waitForLoadState("networkidle");
 await page.fill('[name="api-key-name"]', "Backoffice (teste)");
 await page.selectOption('[name="api-key-scope"]', "write");
 await page.selectOption('[name="api-key-expiry"]', "30");
-await page.locator("button", { hasText: "Create key" }).click();
+await page.locator("button", { hasText: /Create key|Criar chave/ }).click();
 const keyBox = page.locator('[data-testid="new-api-key"] code');
 await keyBox.waitFor({ timeout: 15000 });
 keep(`${SECRETS}/api-key`, await keyBox.innerText());
@@ -35,7 +35,7 @@ await page
   .locator('[data-testid="new-api-key"]')
   .screenshot({ path: `${process.env.TESTE_DIR || "/root/colabsign-test"}/out/04-chave-criada.png` });
 await page
-  .locator('[data-testid="new-api-key"] button', { hasText: "Done" })
+  .locator('[data-testid="new-api-key"] button', { hasText: /Done|Pronto/ })
   .click()
   .catch(() => {});
 
@@ -48,7 +48,7 @@ await page.fill(
 for (const box of await page.locator('input[name^="webhook-event-"]').all()) {
   if (!(await box.isChecked())) await box.check();
 }
-await page.locator("button", { hasText: "Add endpoint" }).click();
+await page.locator("button", { hasText: /Add endpoint|Adicionar endpoint/ }).click();
 const secretBox = page.locator('[data-testid="new-webhook-secret"] code');
 await secretBox.waitFor({ timeout: 15000 });
 keep(WHSEC, await secretBox.innerText());
@@ -57,13 +57,13 @@ await secretBox.evaluate(
   (el) => (el.textContent = "whsec_•••••••••••• (omitido na captura)"),
 );
 await page
-  .locator('[data-testid="new-webhook-secret"] button', { hasText: "Done" })
+  .locator('[data-testid="new-webhook-secret"] button', { hasText: /Done|Pronto/ })
   .click()
   .catch(() => {});
 await page.waitForTimeout(1000);
 
 // "Send test" manda um webhook.test na hora.
-const sendTest = page.locator("button", { hasText: "Send test" }).first();
+const sendTest = page.locator("button", { hasText: /Send test|Enviar teste/ }).first();
 if (await sendTest.count()) {
   await sendTest.click();
   await page.waitForTimeout(3000);
