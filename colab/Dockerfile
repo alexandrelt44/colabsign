@@ -14,6 +14,10 @@ RUN npm ci --no-audit --no-fund
 
 FROM deps AS build
 COPY . .
+# Tema do ColabOS (colab/tema/aplicar.mjs): folha, fontes locais, casca e
+# moldura dos e-mails. Vem antes da tradução; o build para se um gancho do
+# upstream mudou.
+RUN node colab/tema/aplicar.mjs
 # Idioma da imagem. pt-BR (padrão) traduz a cópia do código antes do build
 # (colab/i18n/aplicar.mjs; o build para se o upstream mudou algum texto).
 # en monta o SignuDoc original, em inglês.

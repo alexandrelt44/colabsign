@@ -1,0 +1,278 @@
+/*
+ * Design system do ColabOS: os tokens completos, para o ColabOS e para os apps
+ * (ColabCRM, ColabAgenda, ColabTasks, ColabERP, ColabSign).
+ *
+ * De onde vêm os valores: o shell em produção (colabauth/inertia/components/
+ * shell.css, crm/crm.css, comercial/pipeline.css) e o protótipo aprovado
+ * (Main.dc.html, CardDetalhe.dc.html, PipelineFila.dc.html). Quando o código e
+ * o protótipo discordam por 1 unidade de cor, vale o código.
+ *
+ * Três camadas:
+ *   1. paleta   --colab-rosa-*, --colab-areia-*, --colab-katia-*, estados
+ *   2. papéis   --colab-fundo, --colab-texto, --colab-acao… (o modo escuro só troca estes)
+ *   3. medidas  tipografia, espaço, raio, sombra, ícone e as medidas da casca
+ *
+ * A paleta e os papéis têm os mesmos nomes e valores de docs/brand/tokens.css;
+ * este arquivo acrescenta os papéis finos (tabela, campo, lateral), a escala
+ * de tipo, o espaço e as medidas dos componentes. Valores em JSON: tokens.json.
+ * Anatomia dos componentes: componentes.md.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* ===================== 1. Paleta ===================== */
+
+  /* Rosa da marca (a escala pink do Tailwind). */
+  --colab-rosa-50: #fdf2f8; /* linha aberta na tabela, hover de link-botão */
+  --colab-rosa-100: #fce7f3;
+  --colab-rosa-200: #fbcfe8;
+  --colab-rosa-300: #f9a8d4; /* foco e destaque no fundo escuro */
+  --colab-rosa-400: #f472b6;
+  --colab-rosa-500: #ec4899; /* ícone da marca; nunca fundo de texto branco (3,5:1) */
+  --colab-rosa-600: #db2777;
+  --colab-rosa-700: #be185d; /* ação principal, foco, aba atual; branco por cima 6,0:1 */
+  --colab-rosa-800: #9d174d; /* link e botão secundário com texto rosa; 7,1:1 no creme */
+  --colab-rosa-900: #831843; /* hover de link */
+  --colab-rosa-950: #500724;
+
+  /* Areia: os neutros quentes, do creme ao escuro. */
+  --colab-areia-50: #fbfaf6;
+  --colab-areia-100: #f5f2ea; /* creme: fundo das páginas */
+  --colab-areia-200: #efeae0; /* divisória fina, linha entre itens */
+  --colab-areia-300: #e2dcce; /* borda de cartão, tabela, gaveta */
+  --colab-areia-400: #d6cfc0; /* borda de botão secundário */
+  --colab-areia-500: #bdb6aa; /* rótulo no fundo escuro */
+  --colab-areia-600: #9a9387; /* texto desligado no fundo escuro */
+  --colab-areia-700: #5e5a52; /* texto secundário; 6,1:1 no creme */
+  --colab-areia-800: #3a3631; /* borda no fundo escuro */
+  --colab-areia-900: #26231f; /* superfície no fundo escuro */
+  --colab-areia-950: #1c1a17; /* escuro: lateral, texto principal */
+
+  /* Tons de areia que o shell usa entre os passos da escala. */
+  --colab-areia-cabeca: #fbf9f4; /* cabeçalho de tabela */
+  --colab-areia-hover: #faf7f0; /* linha de tabela com o ponteiro */
+  --colab-areia-coluna: #ece7db; /* coluna do quadro, hover de botão secundário */
+  --colab-areia-segmento: #e9e4d8; /* trilho do controle segmentado, hover de campo-linha */
+  --colab-areia-aba: #ddd6c8; /* linha de base das abas */
+  --colab-areia-campo: #cfc6b4; /* borda de campo e select */
+  --colab-areia-lateral-texto: #e7e2d8; /* item da lateral */
+  --colab-areia-lateral-sub: #cfc8bb; /* sub-item da lateral */
+  --colab-areia-apagado: #8a8478; /* texto desligado no fundo claro */
+
+  /* KATIA (a assistente) tem o roxo dela: avatar, selo da Fila, salvar no detalhe. */
+  --colab-katia-50: #ede9fe;
+  --colab-katia-25: #f5f3ff; /* selo "Prospect" */
+  --colab-katia-200: #ddd6fe;
+  --colab-katia-400: #a78bfa;
+  --colab-katia-600: #6d28d9;
+  --colab-katia-800: #5b21b6;
+
+  /* Estados: texto, fundo e borda. */
+  --colab-perigo: #b91c1c;
+  --colab-perigo-forte: #991b1b; /* fundo do aviso de erro */
+  --colab-perigo-fundo: #fee2e2;
+  --colab-sucesso: #166534;
+  --colab-sucesso-texto: #047857; /* selo "Cliente" */
+  --colab-sucesso-fundo: #dcfce7;
+  --colab-sucesso-fundo-suave: #ecfdf5;
+  --colab-aviso: #92400e;
+  --colab-aviso-forte: #78350f; /* texto do aviso e fundo do aviso de conflito */
+  --colab-aviso-fundo: #fef3c7;
+  --colab-aviso-fundo-suave: #fff8e6;
+  --colab-aviso-borda: #f3d38b;
+  --colab-info: #0284c7;
+  --colab-info-texto: #1d4ed8; /* selo "Parceiro" */
+  --colab-info-fundo: #e0f2fe;
+  --colab-info-fundo-suave: #eff6ff;
+  --colab-laranja-texto: #9a3412; /* selo "Ex-cliente" */
+  --colab-laranja-fundo: #fff7ed;
+  --colab-neutro-texto: #4b463d; /* selo "Lead" */
+  --colab-neutro-fundo: #f3f2ee;
+
+  /* ===================== 2. Papéis (modo claro) ===================== */
+
+  --colab-fundo: var(--colab-areia-100);
+  --colab-superficie: #ffffff;
+  --colab-superficie-recuada: var(--colab-areia-200);
+  --colab-texto: var(--colab-areia-950);
+  --colab-texto-suave: var(--colab-areia-700);
+  --colab-texto-apagado: var(--colab-areia-apagado);
+  --colab-borda: var(--colab-areia-300);
+  --colab-borda-forte: var(--colab-areia-400);
+  --colab-divisoria: var(--colab-areia-200);
+  --colab-marca: var(--colab-rosa-500);
+  --colab-acao: var(--colab-rosa-700);
+  --colab-acao-hover: var(--colab-rosa-800);
+  --colab-acao-texto: #ffffff;
+  --colab-acao-suave: var(--colab-rosa-50);
+  --colab-link: var(--colab-rosa-800);
+  --colab-link-hover: var(--colab-rosa-900);
+  --colab-foco: var(--colab-rosa-700);
+
+  /* Campos. */
+  --colab-campo-fundo: #ffffff;
+  --colab-campo-borda: var(--colab-areia-campo);
+  --colab-campo-borda-erro: var(--colab-perigo);
+
+  /* Tabela. */
+  --colab-tabela-cabeca: var(--colab-areia-cabeca);
+  --colab-tabela-linha: var(--colab-divisoria);
+  --colab-tabela-hover: var(--colab-areia-hover);
+  --colab-tabela-aberta: var(--colab-rosa-50);
+
+  /* Lateral (sempre escura, nos dois modos). */
+  --colab-lateral: var(--colab-areia-950);
+  --colab-lateral-superficie: var(--colab-areia-900);
+  --colab-lateral-borda: var(--colab-areia-800);
+  --colab-lateral-texto: var(--colab-areia-100);
+  --colab-lateral-item: var(--colab-areia-lateral-texto);
+  --colab-lateral-sub: var(--colab-areia-lateral-sub);
+  --colab-lateral-rotulo: var(--colab-areia-500);
+  --colab-lateral-apagado: var(--colab-areia-600);
+  --colab-lateral-ativo-fundo: var(--colab-areia-100);
+  --colab-lateral-ativo-texto: var(--colab-areia-950);
+  --colab-lateral-foco: var(--colab-rosa-300);
+
+  /* Camadas por cima do conteúdo. */
+  --colab-veu-gaveta: rgb(28 26 23 / 45%);
+  --colab-veu-menu: rgb(28 26 23 / 60%);
+  --colab-aviso-toast: var(--colab-areia-950);
+  --colab-aviso-toast-texto: var(--colab-areia-100);
+
+  /* ===================== 3. Medidas ===================== */
+
+  /* Famílias. Outfit: títulos, nome do produto, rótulo da KATIA. Inter: todo o resto. */
+  --colab-fonte-titulo: Outfit, Inter, system-ui, sans-serif;
+  --colab-fonte-texto: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --colab-fonte-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Pesos. */
+  --colab-peso-normal: 400;
+  --colab-peso-medio: 500; /* botão secundário, link-botão, valor de campo */
+  --colab-peso-forte: 600; /* rótulo, item ativo, botão principal, nome na tabela */
+  --colab-peso-titulo: 700; /* títulos em Outfit */
+
+  /* Escala de tipo (tamanho / altura de linha). Base: 14 px, 1,4. */
+  --colab-texto-tamanho: 14px;
+  --colab-texto-altura: 1.4;
+  --colab-tipo-mini: 11px; /* rótulo no fundo escuro, "em breve", sigla */
+  --colab-tipo-legenda: 12px; /* selo, rótulo de campo no detalhe, e-mail na conta */
+  --colab-tipo-pequeno: 13px; /* cabeçalho de tabela, nota, filtro, rótulo de página */
+  --colab-tipo-corpo: 14px; /* texto, tabela, botão, menu */
+  --colab-tipo-destaque: 15px; /* campo da KATIA */
+  --colab-tipo-bloco: 17px; /* título de bloco na gaveta (Outfit 600) */
+  --colab-tipo-marca: 19px; /* nome do produto na lateral (Outfit 700, -0,2 px) */
+  --colab-tipo-titulo-celular: 28px; /* título da página no celular, título da gaveta */
+  --colab-tipo-titulo: 34px; /* título da página (Outfit 700, 1,15, -0,5 px) */
+  --colab-altura-titulo: 1.15;
+  --colab-altura-nota: 1.45;
+  --colab-espaco-letra-titulo: -0.5px;
+  --colab-espaco-letra-gaveta: -0.4px;
+  --colab-espaco-letra-rotulo: 0.6px; /* rótulos em caixa alta */
+
+  /* Espaço: passo de 2 px até 12, depois 4. */
+  --colab-espaco-0_5: 2px;
+  --colab-espaco-1: 4px;
+  --colab-espaco-1_5: 6px;
+  --colab-espaco-2: 8px;
+  --colab-espaco-2_5: 10px;
+  --colab-espaco-3: 12px;
+  --colab-espaco-3_5: 14px;
+  --colab-espaco-4: 16px;
+  --colab-espaco-5: 20px;
+  --colab-espaco-6: 24px;
+  --colab-espaco-7: 28px;
+  --colab-espaco-8: 32px;
+
+  /* Alturas de controle. 44 px é o alvo de toque mínimo; 40 dentro de cartão e gaveta. */
+  --colab-controle: 44px;
+  --colab-controle-compacto: 40px;
+  --colab-controle-mini: 32px;
+  --colab-linha-tabela: 48px;
+  --colab-cabeca-tabela: 40px;
+
+  /* Raios. */
+  --colab-raio-2xs: 2px; /* quadradinhos do ícone */
+  --colab-raio-xs: 5px; /* caixa de seleção vazia */
+  --colab-raio-sm: 8px; /* ícone da marca, campo, opção de lista */
+  --colab-raio-sm2: 9px; /* botão compacto (40 px), botão de segmento */
+  --colab-raio-md: 10px; /* botão, item de menu, campo de busca */
+  --colab-raio-md2: 11px; /* botão dentro da barra da KATIA, selo redondo */
+  --colab-raio-lg: 12px; /* cartão, menu suspenso, toast, conta */
+  --colab-raio-lg2: 14px; /* tabela, coluna do quadro, bloco da gaveta */
+  --colab-raio-xl: 16px; /* barra da KATIA, painel, diálogo */
+  --colab-raio-pilula: 999px; /* selo de fase */
+
+  /* Sombras: do escuro da marca, nunca preto puro. */
+  --colab-sombra-sm: 0 1px 2px rgb(28 26 23 / 8%); /* cartão parado */
+  --colab-sombra-cartao-hover: 0 1px 2px rgb(28 26 23 / 6%);
+  --colab-sombra-md: 0 10px 28px rgb(28 26 23 / 14%); /* menu suspenso, select */
+  --colab-sombra-lg: 0 12px 32px rgb(28 26 23 / 25%); /* toast */
+  --colab-sombra-arrasto: 0 18px 40px rgb(28 26 23 / 18%); /* cartão levantado */
+  --colab-sombra-xl: 0 24px 64px rgb(28 26 23 / 30%); /* diálogo */
+  --colab-sombra-lateral-menu: 0 12px 32px rgb(0 0 0 / 35%); /* menu no fundo escuro */
+  --colab-anel-foco: 0 0 0 3px rgb(190 24 93 / 8%);
+
+  /* Foco: contorno de 2 px, 2 px afastado. */
+  --colab-foco-largura: 2px;
+  --colab-foco-afastamento: 2px;
+
+  /* Ícones: traço, 24×24 de caixa, desenhados em 18 px. */
+  --colab-icone: 18px; /* lateral, botões */
+  --colab-icone-sm: 16px; /* chevron, ícone dentro de campo */
+  --colab-icone-xs: 14px; /* atributo no cartão */
+  --colab-icone-traco: 2;
+
+  /* Movimento. */
+  --colab-duracao-rapida: 120ms;
+  --colab-curva: ease;
+
+  /* ===================== Medidas da casca ===================== */
+
+  --colab-lateral-largura: 232px;
+  --colab-lateral-padding: 20px 14px;
+  --colab-lateral-gap: 20px;
+  --colab-gaveta-menu-largura: min(300px, 86vw); /* menu no celular */
+  --colab-topo-celular: 56px;
+  --colab-conteudo-padding: 28px 32px;
+  --colab-conteudo-padding-celular: 20px 16px 16px;
+  --colab-conteudo-gap: 20px;
+  --colab-gaveta-largura: min(560px, 100vw); /* detalhe à direita */
+  --colab-gaveta-padding: 24px;
+  --colab-quebra-celular: 768px;
+}
+
+/*
+ * Modo escuro do conteúdo. O ColabOS ainda não tem tela escura: estes papéis
+ * vêm do kit de marca e seguem a lateral (que já é escura). Os apps com modo
+ * escuro próprio (Twenty, cal.diy, kan, midday) devem usar estes valores.
+ */
+:root.dark,
+:root[data-theme='dark'],
+.colab-escuro {
+  --colab-fundo: var(--colab-areia-950);
+  --colab-superficie: var(--colab-areia-900);
+  --colab-superficie-recuada: #211f1b;
+  --colab-texto: var(--colab-areia-100);
+  --colab-texto-suave: var(--colab-areia-500);
+  --colab-texto-apagado: var(--colab-areia-600);
+  --colab-borda: var(--colab-areia-800);
+  --colab-borda-forte: #4a453e;
+  --colab-divisoria: #2e2b26;
+  --colab-acao: var(--colab-rosa-700);
+  --colab-acao-hover: var(--colab-rosa-600);
+  --colab-acao-texto: #ffffff;
+  --colab-acao-suave: rgb(190 24 93 / 16%);
+  --colab-link: var(--colab-rosa-300);
+  --colab-link-hover: var(--colab-rosa-200);
+  --colab-foco: var(--colab-rosa-300);
+  --colab-campo-fundo: var(--colab-areia-900);
+  --colab-campo-borda: #4a453e;
+  --colab-tabela-cabeca: #211f1b;
+  --colab-tabela-linha: #2e2b26;
+  --colab-tabela-hover: #2a2723;
+  --colab-tabela-aberta: rgb(190 24 93 / 16%);
+  --colab-lateral: #141210;
+  --colab-lateral-superficie: var(--colab-areia-950);
+}

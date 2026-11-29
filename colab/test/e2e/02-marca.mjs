@@ -38,12 +38,12 @@ await signInWithPassword(page);
 await page.goto(`${SITE}/settings`);
 await page.waitForLoadState("networkidle");
 await page.setInputFiles(
-  'input[aria-label="Logo image"]',
+  'input[aria-label="Logo image"], input[aria-label="Imagem do logo"]',
   `${OUT}/colabsign-logo.png`,
 );
 await page.waitForTimeout(4000);
 await page.fill('[name="brand-color"]', COLOR);
-await page.locator("button", { hasText: "Save organization settings" }).click();
+await page.locator("button", { hasText: /Save organization settings|Salvar configurações da organização/ }).click();
 await page.waitForTimeout(4000);
 const feedback = await page
   .locator('[role="status"], [role="alert"]')
