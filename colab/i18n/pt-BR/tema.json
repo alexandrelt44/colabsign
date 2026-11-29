@@ -3,5 +3,8 @@
   "Open menu": "Abrir menu",
   "Close menu": "Fechar menu",
   "Signed in as": "Conectado como",
-  "Menu": "Menu"
+  "Menu": "Menu",
+  "colab/tema/casca.tsx": {
+    "Organization": "Empresa"
+  }
 }
