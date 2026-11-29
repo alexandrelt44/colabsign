@@ -248,12 +248,20 @@ test("the routes: an administrator's key only; GET, POST and DELETE", async () =
     { expiresInDays: null, name: "ColabOS (equipe)", scope: "write" },
     database,
   );
+  // Only an administrator can make a key; this one is made while the person
+  // is one, and the role then goes away underneath it.
   const memberId = await personWithPassword("membro@exemplo.test");
+  await database.query(`update "user" set role = 'admin' where id = $1`, [
+    memberId,
+  ]);
   const memberKey = await createApiKey(
     { email: "membro@exemplo.test", userId: memberId },
     { expiresInDays: null, name: "Membro", scope: "write" },
     database,
   );
+  await database.query(`update "user" set role = 'user' where id = $1`, [
+    memberId,
+  ]);
   const call = (key: string, method: string, path: string, body?: unknown) =>
     new Request(`${BASE_URL}${path}`, {
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -270,7 +278,14 @@ test("the routes: an administrator's key only; GET, POST and DELETE", async () =
     }),
   );
 
-  assert.equal(refused.status, 403);
+  // The app already refuses the key of someone who is no longer an
+  // administrator (401); requireAdminApiKey would answer 403 otherwise.
+  assert.ok([401, 403].includes(refused.status), String(refused.status));
+  assert.equal(
+    (await database.query(`select 1 from "user" where email = 'x@exemplo.test'`))
+      .rowCount,
+    0,
+  );
 
   const created = await people.POST(
     call(ownerKey.key, "POST", "/api/colab/v1/people", {
